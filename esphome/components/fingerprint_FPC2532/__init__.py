@@ -216,7 +216,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_NAVIGATION_ORIENTATION, default=0): cv.All(
                 cv.int_, cv.enum(NAVIGATION_ORIENTATION_OPTIONS)
             ),
-            cv.Optional(CONF_PASSWORD, default=INITIAL_PASSWORD): cv.string_strict,
+            cv.Optional(CONF_PASSWORD, default=INITIAL_PASSWORD): cv.sensitive(cv.string_strict),
             cv.Optional(CONF_ON_NAVIGATION): automation.validate_automation(
                 {
                     cv.GenerateID(CONF_TRIGGER_ID): cv.declare_id(NavigationTrigger),
